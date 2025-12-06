@@ -1,0 +1,102 @@
+<h1 class="mb-3">My Book Collection</h1>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <form class="d-flex" method="GET" action="/books">
+    <input
+      class="form-control me-2"
+      type="text"
+      name="search"
+      placeholder="Search by title or author"
+      value="{{search}}"
+    />
+    <select class="form-select me-2" name="status">
+      <option value="">All statuses</option>
+      <option value="Owned">Owned</option>
+      <option value="Wishlist">Wishlist</option>
+      <option value="Reading">Reading</option>
+      <option value="Finished">Finished</option>
+    </select>
+    <button class="btn btn-primary" type="submit">Search</button>
+  </form>
+
+  <a href="/books/new" class="btn btn-success">+ Add Book</a>
+</div>
+
+{{#if books.length}}
+<table class="table table-striped table-hover">
+  <thead>
+    <tr>
+      <th>Title</th>
+      <th>Author</th>
+      <th>Status</th>
+      <th>Year</th>
+      <th>Pages</th>
+      <th style="width: 160px;">Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {{#each books}}
+    <tr>
+      <td>{{this.title}}</td>
+      <td>{{this.author}}</td>
+      <td>{{this.status}}</td>
+      <td>{{this.year}}</td>
+      <td>{{this.pages}}</td>
+      <td>
+        <a href="/books/{{this._id}}/edit" class="btn btn-sm btn-outline-primary">
+          Edit
+        </a>
+        <form
+          action="/books/{{this._id}}/delete"
+          method="POST"
+          style="display: inline-block;"
+        >
+          <button class="btn btn-sm btn-outline-danger" type="submit">
+            Delete
+          </button>
+        </form>
+      </td>
+    </tr>
+    {{/each}}
+  </tbody>
+</table>
+{{else}}
+<div class="alert alert-info">
+  No books yet. Click <strong>"+ Add Book"</strong> to start building your
+  collection.
+</div>
+{{/if}}
+
+<hr class="my-4" />
+
+<div class="row">
+  <div class="col-md-6 mb-3">
+    <h4>Export</h4>
+    <p class="text-muted">
+      Download your collection as a JSON file.
+    </p>
+    <a href="/books/export/json" class="btn btn-outline-secondary">
+      Export as JSON
+    </a>
+  </div>
+
+  <div class="col-md-6 mb-3">
+    <h4>Import</h4>
+    <p class="text-muted">
+      Paste JSON data (array of books) and import it into your collection.
+    </p>
+    <form method="POST" action="/books/import">
+      <div class="mb-2">
+        <textarea
+          class="form-control"
+          name="jsonData"
+          rows="5"
+          placeholder='[{"title":"Book 1","author":"Author"}]'
+        ></textarea>
+      </div>
+      <button class="btn btn-outline-primary" type="submit">
+        Import JSON
+      </button>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,60 @@
+<h1 class="mb-3">Edit Book</h1>
+
+<form method="POST" action="/books/{{book._id}}/update" class="row g-3">
+  <div class="col-md-6">
+    <label class="form-label">Title</label>
+    <input
+      class="form-control"
+      type="text"
+      name="title"
+      value="{{book.title}}"
+      required
+    />
+  </div>
+
+  <div class="col-md-6">
+    <label class="form-label">Author</label>
+    <input
+      class="form-control"
+      type="text"
+      name="author"
+      value="{{book.author}}"
+      required
+    />
+  </div>
+
+  <div class="col-md-4">
+    <label class="form-label">Status</label>
+    <select class="form-select" name="status">
+      <option value="Owned" {{#if isOwned}}selected{{/if}}>Owned</option>
+      <option value="Wishlist" {{#if isWishlist}}selected{{/if}}>Wishlist</option>
+      <option value="Reading" {{#if isReading}}selected{{/if}}>Reading</option>
+      <option value="Finished" {{#if isFinished}}selected{{/if}}>Finished</option>
+    </select>
+  </div>
+
+  <div class="col-md-2">
+    <label class="form-label">Year</label>
+    <input
+      class="form-control"
+      type="number"
+      name="year"
+      value="{{book.year}}"
+    />
+  </div>
+
+  <div class="col-md-2">
+    <label class="form-label">Pages</label>
+    <input
+      class="form-control"
+      type="number"
+      name="pages"
+      value="{{book.pages}}"
+    />
+  </div>
+
+  <div class="col-12 d-flex justify-content-between mt-3">
+    <a href="/books" class="btn btn-secondary">Cancel</a>
+    <button class="btn btn-primary" type="submit">Update Book</button>
+  </div>
+</form>

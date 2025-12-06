@@ -1,0 +1,38 @@
+<h1 class="mb-3">Add New Book</h1>
+
+<form method="POST" action="/books" class="row g-3">
+  <div class="col-md-6">
+    <label class="form-label">Title</label>
+    <input class="form-control" type="text" name="title" required />
+  </div>
+
+  <div class="col-md-6">
+    <label class="form-label">Author</label>
+    <input class="form-control" type="text" name="author" required />
+  </div>
+
+  <div class="col-md-4">
+    <label class="form-label">Status</label>
+    <select class="form-select" name="status">
+      <option value="Owned" selected>Owned</option>
+      <option value="Wishlist">Wishlist</option>
+      <option value="Reading">Reading</option>
+      <option value="Finished">Finished</option>
+    </select>
+  </div>
+
+  <div class="col-md-2">
+    <label class="form-label">Year</label>
+    <input class="form-control" type="number" name="year" />
+  </div>
+
+  <div class="col-md-2">
+    <label class="form-label">Pages</label>
+    <input class="form-control" type="number" name="pages" />
+  </div>
+
+  <div class="col-12 d-flex justify-content-between mt-3">
+    <a href="/books" class="btn btn-secondary">Cancel</a>
+    <button class="btn btn-primary" type="submit">Save Book</button>
+  </div>
+</form>
